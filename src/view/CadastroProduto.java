@@ -36,7 +36,7 @@ public class CadastroProduto extends JPanel {
 					{null, null, null},
 				},
 				new String[] {
-						"Produto", "Pre\u00E7o", "Codigo"
+						"Produto", "Preço", "Codigo"
 				}
 		));
 		
@@ -50,18 +50,14 @@ public class CadastroProduto extends JPanel {
 		add(bntCadProduto);
 		
 		JButton bntEditar = new JButton("Editar");
-		bntEditar.setBounds(139, 266, 89, 23);
+		bntEditar.setBounds(132, 266, 89, 23);
 		add(bntEditar);
 		
 		JButton bntVisualizar = new JButton("Visualizar");
-		bntVisualizar.setBounds(252, 266, 89, 23);
+		bntVisualizar.setBounds(240, 266, 89, 23);
 		add(bntVisualizar);
 		
 		JButton bntExcluir = new JButton("Excluir");
-		bntExcluir.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
 		bntExcluir.setBounds(351, 266, 89, 23);
 		add(bntExcluir);
 		
@@ -91,6 +87,56 @@ public class CadastroProduto extends JPanel {
 		tfCodigo.setBounds(302, 167, 86, 20);
 		add(tfCodigo);
 		tfCodigo.setColumns(10);
+		
+	}
+	
+	public JTextField getCadProduto() {
+		return tfProduto;
+	}
+	
+	 public void setCadProduto(JTextField tfProduto) {
+		this.tfProduto = tfProduto;
+	}
 
+	public JTextField getCadPreco() {
+		return tfPreco;
+	}
+	
+	public void setCadPreco(JTextField tfPreco) {
+		this.tfPreco = tfPreco;
+	}
+
+	public JTextField getCadCodigo() {
+		return tfCodigo;
+	}
+	
+	public void setCadCodigo(JTextField tfCodigo) {
+		this.tfCodigo = tfCodigo;
+	}
+	
+	public void cadastrarProd(ActionListener actionListener) {
+		this.bntCadProduto.addActionListener(actionListener);
+	}
+	
+	public void editar(ActionListener actionListener) {
+		this.bntEditar.addActionListener(actionListener);
+	}
+	
+	public void excluir(ActionListener actionListener) {
+		this.bntExcluir.addActionListener(actionListener);
+	}
+	
+	public void visu(ActionListener actionListener) {
+		this.bntVisualizar.addActionListener(actionListener);
+	}
+	
+	public JTable getTable() {
+		return table;
+	}
+	
+	public void limparFormulario() {
+		tfProduto.setText("");
+		tfPreco.setText("");
+		tfCodigo.setText("");
 	}
 }

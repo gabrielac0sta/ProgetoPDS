@@ -15,12 +15,12 @@ public class Janela extends JFrame {
 
 	public Janela() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 450, 300);
+		setBounds(200, 200, 525, 525);
 		
 		this.cardLayout = new CardLayout();
 		
 		this.contentPane = new JPanel(this.cardLayout);
-		this.contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		this.contentPane.setBorder(new EmptyBorder(400, 400, 400, 400));
 		setContentPane(this.contentPane);
 	}
 	
