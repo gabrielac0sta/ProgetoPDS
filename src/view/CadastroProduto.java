@@ -16,27 +16,28 @@ public class CadastroProduto extends JPanel {
 	private static final long serialVersionUID = 1L;
 	private JTable table;
 	private JButton bntVisualizar, bntCadProduto, bntExcluir, bntEditar;
-	private JTextField tfProduto, tfCodigo, tfPreco;
+	private JTextField tfProduto, tfCodigo, tfPreco, tfQtd;
+	private JTextField textField;
 
 	public CadastroProduto() {
 		setLayout(null);
 		
 		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(10, 66, 204, 189);
+		scrollPane.setBounds(10, 66, 263, 189);
 		add(scrollPane);
 		
 		table = new JTable();
 		scrollPane.setViewportView(table);
 		table.setModel(new DefaultTableModel(
 				new Object[][] {
-					{null, null, null},
-					{null, null, null},
-					{null, null, null},
-					{null, null, null},
-					{null, null, null},
+					{null, null, null, null},
+					{null, null, null, null},
+					{null, null, null, null},
+					{null, null, null, null},
+					{null, null, null, null},
 				},
 				new String[] {
-						"Produto", "Preço", "Codigo"
+						"Produto", "Preço", "Codigo", "Quantidade"
 				}
 		));
 		
@@ -62,31 +63,40 @@ public class CadastroProduto extends JPanel {
 		add(bntExcluir);
 		
 		JLabel lbProduto = new JLabel("Produto:");
-		lbProduto.setBounds(235, 81, 46, 14);
+		lbProduto.setBounds(283, 81, 46, 14);
 		add(lbProduto);
 		
 		JLabel lbPreco = new JLabel("Preço:");
-		lbPreco.setBounds(235, 123, 46, 14);
+		lbPreco.setBounds(283, 123, 46, 14);
 		add(lbPreco);
 		
 		JLabel lbCodigo = new JLabel("Codigo:");
-		lbCodigo.setBounds(235, 167, 46, 14);
+		lbCodigo.setBounds(283, 167, 46, 14);
 		add(lbCodigo);
 		
+		JLabel lbQtd = new JLabel("Quantidade:");
+		lbQtd.setBounds(283, 214, 75, 14);
+		add(lbQtd);
+		
 		tfProduto = new JTextField();
-		tfProduto.setBounds(302, 78, 86, 20);
+		tfProduto.setBounds(354, 78, 86, 20);
 		add(tfProduto);
 		tfProduto.setColumns(10);
 		
 		tfPreco = new JTextField();
-		tfPreco.setBounds(302, 117, 86, 20);
+		tfPreco.setBounds(354, 120, 86, 20);
 		add(tfPreco);
 		tfPreco.setColumns(10);
 		
 		tfCodigo = new JTextField();
-		tfCodigo.setBounds(302, 167, 86, 20);
+		tfCodigo.setBounds(354, 164, 86, 20);
 		add(tfCodigo);
 		tfCodigo.setColumns(10);
+		
+		tfQtd = new JTextField();
+		tfQtd.setBounds(354, 211, 86, 20);
+		add(tfQtd);
+		tfQtd.setColumns(10);
 		
 	}
 	
@@ -112,6 +122,14 @@ public class CadastroProduto extends JPanel {
 	
 	public void setCadCodigo(JTextField tfCodigo) {
 		this.tfCodigo = tfCodigo;
+	}
+	
+	public JTextField getCadQtd() {
+		return tfQtd;
+	}
+	
+	public void setCadQtd(JTextField tfQtd) {
+		this.tfQtd = tfQtd;
 	}
 	
 	public void cadastrarProd(ActionListener actionListener) {

@@ -63,22 +63,22 @@ public class CompraController {
 	}
 
 	private void atualizarTabela() {
-		DefaultTableModel model = (DefaultTableModel) telaCompra.getTable().getModel();
+		DefaultTableModel model = (DefaultTableModel) telaCompra.table().getModel();
 		model.setRowCount(0);
 		for (Produto p : listaProdutos) {
-			// Calcula quantos já foram colocados no carrinho
+			
 			int noCarrinho = carrinho.getOrDefault(p, 0);
-			int codigo = p.getCodigo() - noCarrinho;
+			int qtd = p.getQtd() - noCarrinho;
 			model.addRow(new Object[]{
 				p.getNome(),
 				String.format("R$ %.2f", p.getPreco()),
-				codigo
+				qtd
 			});
 		}
 	}
 
 	private void adicionarAoCarrinho() {
-		int linhaSelecionada = telaCompra.getTable().getSelectedRow();
+		int linhaSelecionada = telaCompra.table().getSelectedRow();
 		if (linhaSelecionada == -1) {
 			JOptionPane.showMessageDialog(telaCompra,
 				"Selecione um produto na tabela antes de adicionar ao carrinho.",
@@ -88,36 +88,37 @@ public class CompraController {
 
 		Produto produtoSelecionado = listaProdutos.get(linhaSelecionada);
 
-		// Verifica se ainda tem estoque disponível
+		
 		int noCarrinho = carrinho.getOrDefault(produtoSelecionado, 0);
-		if (noCarrinho >= produtoSelecionado.getCodigo()) {
+		if (noCarrinho >= produtoSelecionado.getQtd()) {
 			JOptionPane.showMessageDialog(telaCompra,
 				"Estoque insuficiente para \"" + produtoSelecionado.getNome() + "\"!",
 				"Estoque Esgotado", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
 
-		// Incrementa no carrinho
+	
 		carrinho.put(produtoSelecionado, noCarrinho + 1);
 		totalCompra += produtoSelecionado.getPreco();
 
-		// Atualiza a tabela refletindo a nova quantidade disponível
+		
 		atualizarTabela();
 
-		// Restaura a seleção na mesma linha
-		telaCompra.getTable().setRowSelectionInterval(linhaSelecionada, linhaSelecionada);
+		
+		telaCompra.table().setRowSelectionInterval(linhaSelecionada, linhaSelecionada);
 
-		// Atualiza taDetalhes
+		
 		int qtdNoCarrinho = carrinho.get(produtoSelecionado);
-		int qtdRestante = produtoSelecionado.getCodigo() - qtdNoCarrinho;
+		int qtdRestante = produtoSelecionado.getQtd() - qtdNoCarrinho;
 		telaCompra.getTaDetalhes().setText(
 			"Produto: " + produtoSelecionado.getNome() + "\n" +
+			"código do produto: " + String.format(" ", produtoSelecionado.getCodigo()) +
 			"Preco unitario: R$ " + String.format("%.2f", produtoSelecionado.getPreco()) + "\n" +
 			"Quantidade no carrinho: " + qtdNoCarrinho + "\n" +
 			"Estoque restante: " + qtdRestante
 		);
 
-		// Atualiza taTotal
+		
 		telaCompra.getTaTotal().setText("Total a pagar: R$ " + String.format("%.2f", totalCompra));
 	}
 

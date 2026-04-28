@@ -26,7 +26,7 @@ public class TelaLogin extends JPanel {
 		lbtitulo.setFont(new Font("Noto Sans", Font.PLAIN, 16));
 		lbtitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		lbtitulo.setHorizontalTextPosition(SwingConstants.CENTER);
-		lbtitulo.setBounds(144, 55, 193, 28);
+		lbtitulo.setBounds(113, 50, 193, 28);
 		add(lbtitulo);
 
 		lbNome = new JLabel("Nome:");
@@ -57,12 +57,20 @@ public class TelaLogin extends JPanel {
 		
 	}
 	
-	public String getNome(){
-		return this.tfNome.getText();
+	public JTextField getNome() {
+		return tfNome;
 	}
-	
-	public String getCpf() {
-		return this.tfCpf.getText();
+    
+    public void setNome(JTextField tfNome) {
+		this.tfNome = tfNome;
+	}
+    
+    public JTextField getCpf() {
+		return tfCpf;
+	}
+    
+    public void setCpf(JTextField tfCpf) {
+		this.tfCpf = tfCpf;
 	}
 	
 	public void cadastrar(ActionListener actionListiner) {

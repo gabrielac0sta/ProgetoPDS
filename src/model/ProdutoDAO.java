@@ -10,13 +10,14 @@ import java.util.List;
 public class ProdutoDAO {
 
     public void adicionarProduto(Produto produto) {
-        String sql = "INSERT INTO produtos (nome, preco, codigo) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO produtos (nome, preco, codigo, qtd) VALUES (?, ?, ?, ?)";
         try (Connection conn = BancoDados.conectar();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, produto.getNome());
             stmt.setDouble(2, produto.getPreco());
             stmt.setInt(3, produto.getCodigo());
+            stmt.setInt(4, produto.getQtd());
             stmt.executeUpdate();
             System.out.println("Produto adicionado com sucesso!");
 
@@ -27,7 +28,7 @@ public class ProdutoDAO {
 
     public List<Produto> listarProdutos() {
         List<Produto> produtos = new ArrayList<>();
-        String sql = "SELECT id, nome, preco, qtd FROM produtos";
+        String sql = "SELECT id, nome, preco, codigo, qtd FROM produtos";
 
         try (Connection conn = BancoDados.conectar();
              PreparedStatement stmt = conn.prepareStatement(sql);
@@ -37,8 +38,9 @@ public class ProdutoDAO {
                 Produto produto = new Produto();
                 produto.setId(rs.getInt("id"));
                 produto.setNome(rs.getString("nome"));
-                produto.setPreco(rs.getDouble("preço"));
-                produto.setQuantidade(rs.getInt("codigo"));
+                produto.setPreco(rs.getFloat("preço"));
+                produto.setCodigo(rs.getInt("codigo"));
+                produto.setQtd(rs.getInt("qtd"));
                 produtos.add(produto);
             }
 
@@ -49,14 +51,15 @@ public class ProdutoDAO {
     }
 
     public void atualizarProduto(Produto produto) {
-        String sql = "UPDATE produtos SET nome = ?, preco = ?, codigo = ? WHERE id = ?";
+        String sql = "UPDATE produtos SET nome = ?, preço = ?, codigo = ?, quantidade = ? WHERE id = ?";
         try (Connection conn = BancoDados.conectar();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, produto.getNome());
             stmt.setDouble(2, produto.getPreco());
             stmt.setInt(3, produto.getCodigo());
-            stmt.setInt(4, produto.getId());
+            stmt.setInt(4, produto.getQtd());
+            stmt.setInt(5, produto.getId());
             stmt.executeUpdate();
             System.out.println("Produto atualizado com sucesso!");
 

@@ -31,14 +31,14 @@ public class TelaCompra extends JPanel {
 		table = new JTable();
 		table.setModel(new DefaultTableModel(
 			new Object[][] {
-				{null, null, null},
-				{null, null, null},
-				{null, null, null},
-				{null, null, null},
-				{null, null, null},
+				{null, null, null, null},
+				{null, null, null, null},
+				{null, null, null, null},
+				{null, null, null, null},
+				{null, null, null, null},
 			},
 			new String[] {
-				"Produto", "Preço", "Codigo"
+				"Produto", "Preço", "Codigo", "Quantidade"
 			}
 		));
 		scrollPane.setViewportView(table);
@@ -96,4 +96,5 @@ public class TelaCompra extends JPanel {
 	public JTextArea getTaTotal() {
 		return taTotal;
 	}
+
 }

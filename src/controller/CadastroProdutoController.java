@@ -23,6 +23,10 @@ public class CadastroProdutoController {
         this.navegador = navegador;
         initController();
         atualizarTabela();
+        
+        this.CadastroProduto.cadastrarProd(e -> {
+        	cadastrarProduto();
+		});
     }
 
     private void initController() {
@@ -63,20 +67,23 @@ public class CadastroProdutoController {
     	String nome = CadastroProduto.getCadProduto().getText();
         String precoStr = CadastroProduto.getCadPreco().getText();
         String codigoStr = CadastroProduto.getCadCodigo().getText();
+        String quantidadeSrt = CadastroProduto.getCadQtd().getText();
 
-        if (nome.isEmpty() || precoStr.isEmpty() || codigoStr.isEmpty()) {
+        if (nome.isEmpty() || precoStr.isEmpty() || codigoStr.isEmpty() || quantidadeSrt.isEmpty()) {
             JOptionPane.showMessageDialog(CadastroProduto, "Todos os campos devem ser preenchidos!", "Erro de Cadastro", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         try {
             double preco = Double.parseDouble(precoStr);
-            int quantidade = Integer.parseInt(codigoStr);
+            int quantidade = Integer.parseInt(quantidadeSrt);
+            int codigo = Integer.parseInt(codigoStr);
 
             Produto produto = new Produto();
             produto.setNome(nome);
             produto.setPreco(preco);
-            produto.setQuantidade(quantidade);
+            produto.setQtd(quantidade);
+            produto.setCodigo(codigo);
 
             produtoDAO.adicionarProduto(produto);
             JOptionPane.showMessageDialog(CadastroProduto, "Produto cadastrado com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
@@ -85,7 +92,7 @@ public class CadastroProdutoController {
             atualizarTabela();
 
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(CadastroProduto, "Preço e Quantidade devem ser números válidos!", "Erro de Formato", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(CadastroProduto, "Preço, quantidade e código devem ser números válidos!", "Erro de Formato", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -118,6 +125,7 @@ public class CadastroProdutoController {
         CadastroProduto.getCadProduto().setText(produtoEmEdicao.getNome());
         CadastroProduto.getCadPreco().setText(String.valueOf(produtoEmEdicao.getPreco()));
         CadastroProduto.getCadCodigo().setText(String.valueOf(produtoEmEdicao.getCodigo()));
+        CadastroProduto.getCadQtd().setText(String.valueOf(produtoEmEdicao.getQtd()));
         
         JOptionPane.showMessageDialog(CadastroProduto, "Altere os dados nos campos acima e clique em 'Cadastrar' para salvar as alterações.");
     }
@@ -126,8 +134,9 @@ public class CadastroProdutoController {
         String nome = CadastroProduto.getCadProduto().getText();
         String precoStr = CadastroProduto.getCadPreco().getText();
         String codigoStr = CadastroProduto.getCadCodigo().getText();
+        String quantidadeSrt = CadastroProduto.getCadQtd().getText();
 
-        if (nome.isEmpty() || precoStr.isEmpty() || codigoStr.isEmpty()) {
+        if (nome.isEmpty() || precoStr.isEmpty() || codigoStr.isEmpty() || quantidadeSrt.isEmpty()) {
             JOptionPane.showMessageDialog(CadastroProduto, "Todos os campos devem ser preenchidos!", "Erro de Edição", JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -135,7 +144,8 @@ public class CadastroProdutoController {
         try {
             produtoEmEdicao.setNome(nome);
             produtoEmEdicao.setPreco(Double.parseDouble(precoStr));
-            produtoEmEdicao.setQuantidade(Integer.parseInt(codigoStr));
+            produtoEmEdicao.setCodigo(Integer.parseInt(codigoStr));
+            produtoEmEdicao.setQtd(Integer.parseInt(quantidadeSrt));
 
             produtoDAO.atualizarProduto(produtoEmEdicao);
             JOptionPane.showMessageDialog(CadastroProduto, "Produto atualizado com sucesso!");
@@ -144,7 +154,7 @@ public class CadastroProdutoController {
             atualizarTabela();
 
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(CadastroProduto, "Preço e Quantidade devem ser números válidos!", "Erro de Formato", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(CadastroProduto, "Preço, quantidade e código devem ser números válidos!", "Erro de Formato", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -163,7 +173,8 @@ public class CadastroProdutoController {
             model.addRow(new Object[]{
                 p.getNome(),
                 p.getPreco(),
-                p.getCodigo()
+                p.getCodigo(),
+                p.getQtd()
             });
         }
     }

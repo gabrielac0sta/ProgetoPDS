@@ -60,12 +60,20 @@ public class CadastroUsuario extends JPanel {
 		grupo.add(rbAdm);
 	}
 	
-	public String getNomeUsuario() {
-		return this.tfCpfUsuario.getText();
+	public JTextField getNomeUsuario() {
+		return tfNomeUsuario;
 	}
-	
-	public String getcpfUsuario() {
-		return this.tfCpfUsuario.getText();
+    
+    public void setNomeUsuario(JTextField tfNomeUsuario) {
+		this.tfNomeUsuario = tfNomeUsuario;
+	}
+    
+    public JTextField getCpfUsuario() {
+		return tfCpfUsuario;
+	}
+    
+    public void setCpfUsuario(JTextField tfCpfUsuario) {
+		this.tfCpfUsuario = tfCpfUsuario;
 	}
 	
 	public void cadastrarUsuario(ActionListener actionListiner) {
