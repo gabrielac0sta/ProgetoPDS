@@ -15,7 +15,7 @@ SELECT * FROM cadastro_db.usuarios;
 CREATE TABLE IF NOT EXISTS produtos (
 	id int auto_increment primary key,
     nome varchar(255) not null,
-    preco decimal(0.00) not null,
+    preco decimal(10,2) not null,
     codigo int(255) not null,
     qtd int(100) not null
 );

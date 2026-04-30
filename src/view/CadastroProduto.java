@@ -46,19 +46,19 @@ public class CadastroProduto extends JPanel {
 		lblNewLabel.setBounds(71, 32, 189, 23);
 		add(lblNewLabel);
 		
-		JButton bntCadProduto = new JButton("Cadastrar");
+		bntCadProduto = new JButton("Cadastrar");
 		bntCadProduto.setBounds(20, 266, 89, 23);
 		add(bntCadProduto);
 		
-		JButton bntEditar = new JButton("Editar");
+		bntEditar = new JButton("Editar");
 		bntEditar.setBounds(132, 266, 89, 23);
 		add(bntEditar);
 		
-		JButton bntVisualizar = new JButton("Visualizar");
+		bntVisualizar = new JButton("Visualizar");
 		bntVisualizar.setBounds(240, 266, 89, 23);
 		add(bntVisualizar);
 		
-		JButton bntExcluir = new JButton("Excluir");
+		bntExcluir = new JButton("Excluir");
 		bntExcluir.setBounds(351, 266, 89, 23);
 		add(bntExcluir);
 		

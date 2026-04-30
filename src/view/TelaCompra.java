@@ -49,24 +49,24 @@ public class TelaCompra extends JPanel {
 		lbtitulo.setBounds(121, 40, 258, 23);
 		add(lbtitulo);
 		
-		JButton bntVoltar = new JButton("Voltar");
+		bntVoltar = new JButton("Voltar");
 		bntVoltar.setBounds(30, 254, 89, 23);
 		add(bntVoltar);
 		
-		JButton bntCarrinho = new JButton("Adicionar ao Carrinho");
+		bntCarrinho = new JButton("Adicionar ao Carrinho");
 		bntCarrinho.setBounds(285, 254, 155, 23);
 		add(bntCarrinho);
 		
-		JButton bntNota = new JButton("Emitir nota fiscal");
+		bntNota = new JButton("Emitir nota fiscal");
 		bntNota.setBounds(129, 254, 146, 23);
 		add(bntNota);
 		
-		JTextArea taDetalhes = new JTextArea();
+		taDetalhes = new JTextArea();
 		taDetalhes.setText("Detalhes:");
 		taDetalhes.setBounds(232, 103, 195, 22);
 		add(taDetalhes);
 		
-		JTextArea taTotal = new JTextArea();
+		taTotal = new JTextArea();
 		taTotal.setText("Total:");
 		taTotal.setBounds(232, 143, 195, 22);
 		add(taTotal);

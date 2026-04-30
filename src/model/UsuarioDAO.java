@@ -82,23 +82,18 @@ public class UsuarioDAO {
     }
 
     public void atualizarUsuario(Usuario usuario) {
-        String sql = "UPDATE usuarios SET nome = ?, email = ? WHERE id = ?";
-        Connection conexao = null;
-        PreparedStatement pstm = null;
-
-        try {
-            conexao = BancoDados.conectar();
-            pstm = conexao.prepareStatement(sql);
-            pstm.setString(1, usuario.getNome());
-            pstm.setString(2, usuario.getCPF());
-            pstm.setInt(3, usuario.getId());
-            pstm.setInt(4, usuario.getId());
-            pstm.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-        	BancoDados.desconectar(conexao);
-        }
+        String sql = "UPDATE usuarios SET nome = ?, cpf= ? WHERE id = ?";
+        try (Connection conexao = BancoDados.conectar();
+                PreparedStatement pstm = conexao.prepareStatement(sql)) {
+               
+               pstm.setString(1, usuario.getNome());
+               pstm.setString(2, usuario.getCPF());
+               pstm.setInt(3, usuario.getId());
+               
+               pstm.executeUpdate();
+           } catch (SQLException e) {
+               e.printStackTrace();
+           }
     }
 
     public void excluirUsuario(int id) {

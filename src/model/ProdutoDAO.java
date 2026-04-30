@@ -29,21 +29,26 @@ public class ProdutoDAO {
     public List<Produto> listarProdutos() {
         List<Produto> produtos = new ArrayList<>();
         String sql = "SELECT id, nome, preco, codigo, qtd FROM produtos";
-
-        try (Connection conn = BancoDados.conectar();
-             PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
-
-            while (rs.next()) {
-                Produto produto = new Produto();
-                produto.setId(rs.getInt("id"));
-                produto.setNome(rs.getString("nome"));
-                produto.setPreco(rs.getFloat("preço"));
-                produto.setCodigo(rs.getInt("codigo"));
-                produto.setQtd(rs.getInt("qtd"));
-                produtos.add(produto);
+        
+        try (Connection conn = BancoDados.conectar()) { // Abre a conexão
+            if (conn == null) {
+                System.err.println("Erro: Não foi possível conectar ao banco de dados. Verifique o Driver e se o MySQL está rodando.");
+                return produtos; // Retorna lista vazia em vez de dar erro
             }
 
+            try (PreparedStatement stmt = conn.prepareStatement(sql);
+            	ResultSet rs = stmt.executeQuery()) {
+
+            	while (rs.next()) {
+            		Produto produto = new Produto();
+            		produto.setId(rs.getInt("id"));
+            		produto.setNome(rs.getString("nome"));
+            		produto.setPreco(rs.getFloat("preco"));
+            		produto.setCodigo(rs.getInt("codigo"));
+                	produto.setQtd(rs.getInt("qtd"));
+                	produtos.add(produto);
+            	}
+            }
         } catch (SQLException e) {
             System.err.println("Erro ao listar produtos: " + e.getMessage());
         }
@@ -51,7 +56,7 @@ public class ProdutoDAO {
     }
 
     public void atualizarProduto(Produto produto) {
-        String sql = "UPDATE produtos SET nome = ?, preço = ?, codigo = ?, quantidade = ? WHERE id = ?";
+    	String sql = "UPDATE produtos SET nome = ?, preco = ?, codigo = ?, qtd = ? WHERE id = ?";
         try (Connection conn = BancoDados.conectar();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 

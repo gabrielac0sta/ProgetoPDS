@@ -43,21 +43,21 @@ public class CadastroUsuario extends JPanel {
 		add(tfCpfUsuario);
 		tfCpfUsuario.setColumns(10);
 		
-		JRadioButton rbAdm = new JRadioButton("Administrador");
-		rbAdm.setBounds(335, 117, 109, 23);
-		add(rbAdm);
+		rbadm = new JRadioButton("Administrador");
+		rbadm.setBounds(335, 117, 109, 23);
+		add(rbadm);
 		
-		JRadioButton rbCliente = new JRadioButton("Cliente");
+		rbCliente = new JRadioButton("Cliente");
 		rbCliente.setBounds(335, 171, 109, 23);
 		add(rbCliente);
 		
-		JButton bntCadastrarUsuario = new JButton("Cadastrar");
+		bntCadastrarUsuario = new JButton("Cadastrar");
 		bntCadastrarUsuario.setBounds(171, 238, 102, 23);
 		add(bntCadastrarUsuario);
 		
 		ButtonGroup grupo = new ButtonGroup();
 		grupo.add(rbCliente);
-		grupo.add(rbAdm);
+		grupo.add(rbadm);
 	}
 	
 	public JTextField getNomeUsuario() {
